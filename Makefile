@@ -1,6 +1,6 @@
 ################################################################################
 PORTNAME=					fvwm3
-DISTVERSION=				g20260627
+DISTVERSION=				g20260708
 CATEGORIES=					x11-wm
 MASTER_SITES=				GH
 PKGNAMESUFFIX=  			-dev
@@ -25,7 +25,7 @@ CPE_PRODUCT=    			fvwm
 USE_GITHUB=					yes
 GH_ACCOUNT=					fvwmorg
 GH_PROJECT=					fvwm3
-GH_TAGNAME=					04e77b175407c4fe0d2c92b502a283af5139f7e0
+GH_TAGNAME=					c153feefd03958dc7c6486eaecc8fab15d18b1a7
 
 USE_LDCONFIG=				yes
 USE_XORG=       			ice x11 xext xft xrandr
@@ -37,6 +37,8 @@ MESON_BUILD_DIR=			_build
 #meson setup: error: The argument for option '-D' must be in OPTION=VALUE format.
 CONFLICTS_INSTALL=			fvwm fvwm-2.* fvwm3
 
+# Needs x11/libxkbcommon as a dependency for build
+#
 # DEVELOPER="YES" has schizophrenic suggestions:
 #
 # With no libevent.so:devel/libevent it tells me:
