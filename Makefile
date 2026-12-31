@@ -1,6 +1,6 @@
 ################################################################################
 PORTNAME=			fvwm3
-DISTVERSION=			g20261212
+DISTVERSION=			g20261220
 CATEGORIES=			x11-wm
 MASTER_SITES=			GH
 PKGNAMESUFFIX=			-dev
@@ -26,7 +26,7 @@ CPE_PRODUCT=			fvwm
 USE_GITHUB=			yes
 GH_ACCOUNT=			fvwmorg
 GH_PROJECT=			fvwm3
-GH_TAGNAME=			6a0a3e71244d230e662ea68e48228d62c5b3b7ea
+GH_TAGNAME=			fbdb9921e825da28ea5bc7c28d06e39f66bfa3c8
 
 USE_XORG=			ice x11 xext xft xrandr xtrans
 
