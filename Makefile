@@ -46,11 +46,14 @@ CONFLICTS_INSTALL=		fvwm fvwm-2.* fvwm3
 #
 # Or, if libevent.so:devel/libevent is added since libevent-2.1.so isn't found:
 #   Warning: you might not need LIB_DEPENDS on libevent.so
+#
 ################################################################################
-OPTIONS_DEFINE=				CAIRO CAIROSVG FREETYPE FRIBIDI GOLANG ICONV \
-					LIBSVG MANPAGES NLS PNG SVG SYSTRAY XCURSOR XDG \
+OPTIONS_DEFINE=				FREETYPE FRIBIDI GOLANG ICONV \
+					MANPAGES NLS PNG SVG SYSTRAY XCURSOR XDG \
 					XFIXES XPM XRENDER XSM
 OPTIONS_DEFAULT=			MANPAGES PNG SVG XCURSOR XDG XFTTEST XRENDER XSM
+OPTIONS_RADIO=				SVG_BACKEND
+OPTIONS_RADIO_SVG_BACKEND=		CAIRO CAIROSVG LIBSVG
 OPTIONS_SUB=				yes
 
 CAIROSVG_DESC=				Use CairoSVG as a librsvg backend (cairo-svg)
@@ -63,7 +66,7 @@ LIBSVG_DESC=				Use librsvg as a librsvg backend (librsvg-cairo)
 MANPAGES_DESC=				Enable generation of man pages via mandoc (mandoc)
 NLS_DESC=				Enable NLS (nls)
 PNG_DESC=				Enable png support (png)
-SVG_DESC=				Enable SVG support (svg)
+SVG_DESC=				Enable SVG support (svg) Requires librsvg + one backend
 SYSTRAY_DESC=				Add support for system tray via stalonetray
 XCURSOR_DESC=				Enable Xcursor support (xcursor)
 XDG_DESC=				Add py-pyxdg dependency for menu generator
@@ -76,10 +79,10 @@ XSM_DESC=				Enable session management support (sm)
 ################################################################################
 #  GOLANG option seems to need x11-wm/fvwm3-dev to be accessible to git
 
-CAIROSVG_LIB_DEPENDS=		libcairo.so:graphics/cairo
+CAIROSVG_BUILD_DEPENDS=		${PYTHON_PKGNAMEPREFIX}cairosvg>=0:graphics/py-cairosvg@${PY_FLAVOR}
 CAIROSVG_MESON_ENABLED=		cairo-svg
 
-CAIRO_LIB_DEPENDS+=		libcairo.so:graphics/cairo
+CAIRO_LIB_DEPENDS=		libcairo.so:graphics/cairo
 CAIRO_MESON_ENABLED=		cairo
 
 FREETYPE_LIB_DEPENDS=		libXft.so:x11-fonts/libXft
@@ -107,7 +110,8 @@ PNG_LIB_DEPENDS=		libpng16.so:graphics/png
 PNG_MESON_ENABLED=		png
 
 SVG_USES=			gnome
-SVG_MESON_ENABLED=		cairo-svg
+SVG_USE=			GNOME=cairo,glib20,gdkpixbuf,librsvg2
+SVG_MESON_ENABLED=		svg
 
 SYSTRAY_RUN_DEPENDS=		stalonetray:x11/stalonetray
 
@@ -130,6 +134,14 @@ XSM_USE=			XORG=sm
 XSM_MESON_ENABLED=		sm
 
 .include <bsd.port.options.mk>
+
+# Force at least one backend when SVG is selected
+.if ${PORT_OPTIONS:MSVG}
+.  if empty(PORT_OPTIONS:MCAIRO) && empty(PORT_OPTIONS:MCAIROSVG) && empty(PORT_OPTIONS:MLIBSVG)
+# default to the one that is usually present
+CAIRO_MESON_ENABLED=		cairo
+.  endif
+.endif
 
 ################################################################################
 
